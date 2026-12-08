@@ -278,8 +278,8 @@ export default function App() {
           <TextInput value={transcript} onChangeText={setTranscript} placeholder="Add a task or try “Call mum tomorrow at 5”" placeholderTextColor={colors.muted} style={[styles.captureInput, { color: colors.text }]} returnKeyType="done" onSubmitEditing={() => createFromText(transcript)} />
           <IconButton onPress={listening ? stopVoice : startVoice} style={[styles.micButton, { backgroundColor: listening ? colors.danger : colors.accent }]} accessibilityLabel={listening ? 'Stop voice capture' : 'Create task by voice'}><Mic size={17} color="#FFFFFF" /></IconButton>
         </View>
-        {listening ? <Text style={[styles.listeningLabel, { color: colors.accent }]}><AudioLines size={13} color={colors.accent} /> Listening… tap the mic when you’re done.</Text> : null}
-        <View style={styles.quickActions}><Pressable onPress={() => createFromText(transcript)} style={[styles.addTextButton, { backgroundColor: colors.accent }]}><Plus size={15} color={theme === 'dark' ? '#101210' : '#FFFFFF'} /><Text style={[styles.addText, { color: theme === 'dark' ? '#101210' : '#FFFFFF' }]}>Add task</Text></Pressable><Text style={[styles.offlineNote, { color: colors.muted }]}><Zap size={12} color={colors.muted} /> Saved on this device</Text></View>
+        {listening ? <View style={styles.listeningRow}><AudioLines size={13} color={colors.accent} /><Text style={[styles.listeningLabel, { color: colors.accent }]}>Listening… tap the mic when you’re done.</Text></View> : null}
+        <View style={styles.quickActions}><Pressable onPress={() => createFromText(transcript)} style={[styles.addTextButton, { backgroundColor: colors.accent }]}><Plus size={15} color={theme === 'dark' ? '#101210' : '#FFFFFF'} /><Text style={[styles.addText, { color: theme === 'dark' ? '#101210' : '#FFFFFF' }]}>Add task</Text></Pressable><View style={styles.offlineNote}><Zap size={12} color={colors.muted} /><Text style={{ color: colors.muted, fontSize: 11 }}>Saved on this device</Text></View></View>
 
         <View style={styles.boardHeader}><View><Text style={[styles.sectionTitle, { color: colors.text }]}>Your board</Text><Text style={[styles.boardSubtitle, { color: colors.muted }]}>{activeTasks.length} things in motion</Text></View><IconButton onPress={() => openEditor(null)} style={[styles.addCircle, { backgroundColor: colors.accent }]}><Plus size={20} color={theme === 'dark' ? '#101210' : '#FFFFFF'} /></IconButton></View>
         <View style={[styles.tabs, { backgroundColor: colors.surface2 }]}>
@@ -295,7 +295,7 @@ export default function App() {
             <View style={[styles.emptyIcon, { backgroundColor: colors.accentSoft }]}>{tab === 'Done' ? <CheckCheck size={24} color={colors.accent} /> : tab === 'Upcoming' ? <Clock3 size={24} color={colors.accent} /> : <Inbox size={24} color={colors.accent} />}</View>
             <Text style={[styles.emptyTitle, { color: colors.text }]}>{query ? 'Nothing found' : tab === 'Done' ? 'A clean slate.' : tab === 'Upcoming' ? 'Nothing on the horizon.' : 'Start with one thing.'}</Text>
             <Text style={[styles.emptyText, { color: colors.muted }]}>{query ? 'Try another search term.' : tab === 'Done' ? 'Completed tasks will find their home here.' : 'Capture a task above and make today count.'}</Text>
-            {!query && tab !== 'Done' ? <Pressable onPress={() => openEditor(null)}><Text style={[styles.emptyLink, { color: colors.accent }]}>Create your first task <ArrowRight size={13} color={colors.accent} /></Text></Pressable> : null}
+            {!query && tab !== 'Done' ? <Pressable onPress={() => openEditor(null)} style={styles.emptyLink}><Text style={{ color: colors.accent, fontSize: 12, fontWeight: '700' }}>Create your first task</Text><ArrowRight size={13} color={colors.accent} /></Pressable> : null}
           </View>
         )}
         <View style={styles.footer}><Text style={[styles.footerText, { color: colors.muted }]}>FOCUS ON WHAT MATTERS</Text><View style={[styles.footerLine, { backgroundColor: colors.line }]} /></View>
@@ -347,11 +347,12 @@ const styles = StyleSheet.create({
   captureIcon: { width: 34, height: 34, borderRadius: 11, alignItems: 'center', justifyContent: 'center' },
   captureInput: { flex: 1, fontSize: 13, minHeight: 50, paddingVertical: 8 },
   micButton: { width: 39, height: 39, borderRadius: 13 },
-  listeningLabel: { fontSize: 11, marginTop: 8, marginLeft: 3 },
+  listeningRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 8, marginLeft: 3 },
+  listeningLabel: { fontSize: 11 },
   quickActions: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 11 },
   addTextButton: { height: 34, borderRadius: 10, paddingHorizontal: 13, flexDirection: 'row', alignItems: 'center', gap: 6 },
   addText: { fontSize: 12, fontWeight: '700' },
-  offlineNote: { fontSize: 11, flexDirection: 'row', alignItems: 'center' },
+  offlineNote: { flexDirection: 'row', alignItems: 'center', gap: 5 },
   boardHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 34, marginBottom: 15 },
   boardSubtitle: { fontSize: 12, marginTop: 4 },
   addCircle: { width: 42, height: 42, borderRadius: 15 },
@@ -384,7 +385,7 @@ const styles = StyleSheet.create({
   emptyIcon: { width: 50, height: 50, borderRadius: 17, alignItems: 'center', justifyContent: 'center' },
   emptyTitle: { fontSize: 16, fontWeight: '800', marginTop: 14 },
   emptyText: { fontSize: 12, textAlign: 'center', lineHeight: 18, marginTop: 5, maxWidth: 235 },
-  emptyLink: { fontSize: 12, fontWeight: '700', marginTop: 15 },
+  emptyLink: { flexDirection: 'row', alignItems: 'center', gap: 5, marginTop: 15 },
   footer: { flexDirection: 'row', alignItems: 'center', gap: 13, marginTop: 31 },
   footerText: { fontSize: 9, fontWeight: '800', letterSpacing: 1.5 },
   footerLine: { height: 1, flex: 1 },
