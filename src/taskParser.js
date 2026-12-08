@@ -39,6 +39,7 @@ export function parseTaskInput(input, now = new Date()) {
     const minute = Number(timeMatch[2] || 0);
     if (timeMatch[3] === 'pm' && hour < 12) hour += 12;
     if (timeMatch[3] === 'am' && hour === 12) hour = 0;
+    if (!timeMatch[3] && hour >= 1 && hour <= 7) hour += 12;
     due.setHours(hour, minute, 0, 0);
     text = text.replace(timeMatch[0], '');
   } else if (/\bnoon\b/.test(lower)) {
