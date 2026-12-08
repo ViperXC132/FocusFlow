@@ -33,7 +33,7 @@ export function parseTaskInput(input, now = new Date()) {
     }
   }
 
-  let timeMatch = lower.match(/\\bat\\s*(\\d{1,2})(?::(\\d{2}))?\\s*(am|pm)?\\b/) || lower.match(/\\b(\\d{1,2})(?::(\\d{2}))?\\s*(am|pm)\\b/);
+  let timeMatch = lower.match(/\bat\s*(\d{1,2})(?::(\d{2}))?\s*(am|pm)?\b/) || lower.match(/\b(\d{1,2})(?::(\d{2}))?\s*(am|pm)\b/);
   if (timeMatch) {
     let hour = Number(timeMatch[1]);
     const minute = Number(timeMatch[2] || 0);
