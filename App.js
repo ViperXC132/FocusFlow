@@ -178,7 +178,7 @@ export default function App() {
   const upcomingTasks = activeTasks.filter(task => !isSameDay(task.dueAt, today));
   const visibleTasks = useMemo(() => {
     const base = tab === 'Done' ? doneTasks : tab === 'Upcoming' ? upcomingTasks : todayTasks;
-    return base.filter(task => task.title.toLowerCase().includes(query.toLowerCase())).sort((a, b) => new Date(a.dueAt) - new Date(b.dueAt));
+    return base.filter(task => task.title.toLowerCase().includes(query.toLowerCase()));
   }, [tasks, tab, query]);
 
   const buzz = useCallback((kind = 'selection') => {
